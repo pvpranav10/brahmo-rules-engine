@@ -88,5 +88,7 @@ def return_candidate_set(input:Input):
             "after_check5_derivability": len(check_stages["after_check5_derivability"]),
         },
     }
-if __name__=="__main__":
-    return_candidate_set(input=Input(dept="admin",ceiling_level=1,role="ADMIN",write_ceiling=1,compliance_clearing=["MNPI","PHI","CONFIDENTIAL"]))
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)
