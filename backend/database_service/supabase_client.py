@@ -57,7 +57,7 @@ def get_entry_level_on_dept(dept: str, ceiling: int) -> str | None:
     response = (
         supabase.table("hierarchy_levels")
         .select("id, level_number")
-        .eq("department", dept)
+        # .eq("department", dept)
         .execute()
     )
 

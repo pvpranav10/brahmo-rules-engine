@@ -10,7 +10,7 @@ def compile_permissions(user: Input, levels: list[int]) -> dict[int, dict[str, b
             for level in levels
         }
 
-    if role == "HOD":
+    elif role == "HOD":
         return {
             level: {
                 "can_read": True,
@@ -19,7 +19,16 @@ def compile_permissions(user: Input, levels: list[int]) -> dict[int, dict[str, b
             for level in levels
         }
 
-    if role == "EDITOR":
+    
+    elif role == "VIEWER":
+        return {
+            level: {
+                "can_read": level >= ceiling,
+                "can_write": False,
+            }
+            for level in levels
+        }
+    else:
         write_ceiling = user.write_ceiling
         return {
             level: {
@@ -28,14 +37,6 @@ def compile_permissions(user: Input, levels: list[int]) -> dict[int, dict[str, b
             }
             for level in levels
         }
-
-    if role == "VIEWER":
-        return {
-            level: {
-                "can_read": level >= ceiling,
-                "can_write": False,
-            }
-            for level in levels
-        }
+    
 
     raise ValueError(f"Unsupported role: {role}")

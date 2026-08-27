@@ -37,6 +37,7 @@ def return_candidate_set(input:Input):
             "entry_point": None,
             "reachable_nodes": [],
             "after_zone2": [],
+            "candidate_set": [],
             "funnel": {"total_nodes": get_total_node_count(), "after_bfs": 0, "after_zone2": 0},
         }
 
